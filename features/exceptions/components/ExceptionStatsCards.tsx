@@ -1,6 +1,8 @@
 'use client';
 
 import type { ExceptionStats } from '@/types/exception.types';
+import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 interface ExceptionStatsCardsProps {
   stats: ExceptionStats;
@@ -33,21 +35,20 @@ export default function ExceptionStatsCards({ stats }: ExceptionStatsCardsProps)
   return (
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {statCards.map((card) => (
-        <div
-          key={card.label}
-          className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 border border-gray-200 dark:border-gray-700"
-        >
-          <div className="flex items-center">
-            <div className={`${card.color} w-12 h-12 rounded-lg flex items-center justify-center`}>
-              <span className="text-white text-xl font-bold">{card.value}</span>
+        <Card key={card.label}>
+          <CardContent className="p-6">
+            <div className="flex items-center">
+              <div className={cn(card.color, 'w-12 h-12 rounded-lg flex items-center justify-center')}>
+                <span className="text-white text-xl font-bold">{card.value}</span>
+              </div>
+              <div className="ml-4">
+                <p className="text-sm font-medium text-muted-foreground">
+                  {card.label}
+                </p>
+              </div>
             </div>
-            <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
-                {card.label}
-              </p>
-            </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
       ))}
     </div>
   );

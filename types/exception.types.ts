@@ -6,7 +6,7 @@ export interface Exception {
   exception_type: string;
   severity: 'low' | 'medium' | 'high' | 'critical';
   message: string;
-  details: Record<string, any>;
+  details: Record<string, unknown>;
   status: 'open' | 'assigned' | 'in_review' | 'resolved' | 'dismissed';
   assigned_to: string | null;
   created_at: string;

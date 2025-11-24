@@ -1,6 +1,10 @@
 'use client';
 
 import type { ExceptionFilters } from '@/types/exception.types';
+import { Card, CardContent } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
 
 interface ExceptionFiltersBarProps {
   filters: ExceptionFilters;
@@ -12,88 +16,89 @@ export default function ExceptionFiltersBar({
   onFilterChange,
 }: ExceptionFiltersBarProps) {
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow border border-gray-200 dark:border-gray-700 p-4">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Status
-          </label>
-          <select
-            value={filters.status || ''}
-            onChange={(e) => onFilterChange({ status: e.target.value || undefined })}
-            className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="">All</option>
-            <option value="open">Open</option>
-            <option value="assigned">Assigned</option>
-            <option value="in_review">In Review</option>
-            <option value="resolved">Resolved</option>
-            <option value="dismissed">Dismissed</option>
-          </select>
-        </div>
+    <Card>
+      <CardContent className="p-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-2">
+            <Label htmlFor="status">Status</Label>
+            <Select
+              value={filters.status || undefined}
+              onValueChange={(value) => onFilterChange({ status: value || undefined })}
+            >
+              <SelectTrigger id="status" className="w-full">
+                <SelectValue placeholder="All" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="open">Open</SelectItem>
+                <SelectItem value="assigned">Assigned</SelectItem>
+                <SelectItem value="in_review">In Review</SelectItem>
+                <SelectItem value="resolved">Resolved</SelectItem>
+                <SelectItem value="dismissed">Dismissed</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Severity
-          </label>
-          <select
-            value={filters.severity || ''}
-            onChange={(e) => onFilterChange({ severity: e.target.value || undefined })}
-            className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="">All</option>
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-            <option value="critical">Critical</option>
-          </select>
-        </div>
+          <div className="space-y-2">
+            <Label htmlFor="severity">Severity</Label>
+            <Select
+              value={filters.severity || undefined}
+              onValueChange={(value) => onFilterChange({ severity: value || undefined })}
+            >
+              <SelectTrigger id="severity" className="w-full">
+                <SelectValue placeholder="All" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="low">Low</SelectItem>
+                <SelectItem value="medium">Medium</SelectItem>
+                <SelectItem value="high">High</SelectItem>
+                <SelectItem value="critical">Critical</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Type
-          </label>
-          <select
-            value={filters.exception_type || ''}
-            onChange={(e) => onFilterChange({ exception_type: e.target.value || undefined })}
-            className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            <option value="">All</option>
-            <option value="low_confidence">Low Confidence</option>
-            <option value="validation_failure">Validation Failure</option>
-            <option value="rule_violation">Rule Violation</option>
-            <option value="error">Error</option>
-            <option value="manual_flag">Manual Flag</option>
-          </select>
-        </div>
+          <div className="space-y-2">
+            <Label htmlFor="type">Type</Label>
+            <Select
+              value={filters.exception_type || undefined}
+              onValueChange={(value) => onFilterChange({ exception_type: value || undefined })}
+            >
+              <SelectTrigger id="type" className="w-full">
+                <SelectValue placeholder="All" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="low_confidence">Low Confidence</SelectItem>
+                <SelectItem value="validation_failure">Validation Failure</SelectItem>
+                <SelectItem value="rule_violation">Rule Violation</SelectItem>
+                <SelectItem value="error">Error</SelectItem>
+                <SelectItem value="manual_flag">Manual Flag</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Case ID
-          </label>
-          <input
-            type="text"
-            value={filters.case_id || ''}
-            onChange={(e) => onFilterChange({ case_id: e.target.value || undefined })}
-            placeholder="Filter by case ID"
-            className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-        </div>
+          <div className="space-y-2">
+            <Label htmlFor="case_id">Case ID</Label>
+            <Input
+              id="case_id"
+              type="text"
+              value={filters.case_id || ''}
+              onChange={(e) => onFilterChange({ case_id: e.target.value || undefined })}
+              placeholder="Filter by case ID"
+            />
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-            Assigned To
-          </label>
-          <input
-            type="text"
-            value={filters.assigned_to || ''}
-            onChange={(e) => onFilterChange({ assigned_to: e.target.value || undefined })}
-            placeholder="Filter by assignee"
-            className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+          <div className="space-y-2">
+            <Label htmlFor="assigned_to">Assigned To</Label>
+            <Input
+              id="assigned_to"
+              type="text"
+              value={filters.assigned_to || ''}
+              onChange={(e) => onFilterChange({ assigned_to: e.target.value || undefined })}
+              placeholder="Filter by assignee"
+            />
+          </div>
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }
 

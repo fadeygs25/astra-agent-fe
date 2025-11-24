@@ -3,6 +3,15 @@
 import { useState } from 'react';
 import type { Exception } from '@/types';
 import { exceptionService } from '@/services';
+import { CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Separator } from '@/components/ui/separator';
+import { X } from 'lucide-react';
 
 interface ExceptionDetailProps {
   exception: Exception;
@@ -22,18 +31,18 @@ export default function ExceptionDetail({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const getSeverityColor = (severity: string) => {
+  const getSeverityVariant = (severity: string): 'default' | 'destructive' | 'secondary' | 'outline' => {
     switch (severity) {
       case 'critical':
-        return 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400';
+        return 'destructive';
       case 'high':
-        return 'bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-400';
+        return 'destructive';
       case 'medium':
-        return 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400';
+        return 'secondary';
       case 'low':
-        return 'bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400';
+        return 'outline';
       default:
-        return 'bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300';
+        return 'secondary';
     }
   };
 
@@ -92,70 +101,55 @@ export default function ExceptionDetail({
 
   return (
     <div className="h-full flex flex-col">
-      <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
-          Exception Details
-        </h2>
-        <button
-          onClick={onClose}
-          className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-        >
-          ✕
-        </button>
-      </div>
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
+        <CardTitle>Exception Details</CardTitle>
+        <Button variant="ghost" size="icon" onClick={onClose}>
+          <X className="h-4 w-4" />
+        </Button>
+      </CardHeader>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-6">
+      <CardContent className="flex-1 overflow-y-auto space-y-6">
         {error && (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-            <p className="text-sm text-red-800 dark:text-red-200">{error}</p>
-          </div>
+          <Alert variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
         )}
 
         {/* Basic Info */}
         <div>
-          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-            Basic Information
-          </h3>
+          <h3 className="text-sm font-medium mb-3">Basic Information</h3>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Exception ID:</span>
-              <span className="text-gray-900 dark:text-white font-mono">
-                {exception.exception_id}
-              </span>
+              <span className="text-muted-foreground">Exception ID:</span>
+              <span className="font-mono">{exception.exception_id}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Case ID:</span>
-              <span className="text-gray-900 dark:text-white font-mono">
-                {exception.case_id}
-              </span>
+              <span className="text-muted-foreground">Case ID:</span>
+              <span className="font-mono">{exception.case_id}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Type:</span>
-              <span className="text-gray-900 dark:text-white">{exception.exception_type}</span>
+              <span className="text-muted-foreground">Type:</span>
+              <span>{exception.exception_type}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Severity:</span>
-              <span
-                className={`px-2 py-1 text-xs font-medium rounded-full ${getSeverityColor(
-                  exception.severity
-                )}`}
-              >
+            <div className="flex justify-between items-center">
+              <span className="text-muted-foreground">Severity:</span>
+              <Badge variant={getSeverityVariant(exception.severity)}>
                 {exception.severity}
-              </span>
+              </Badge>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Status:</span>
-              <span className="text-gray-900 dark:text-white">{status}</span>
+              <span className="text-muted-foreground">Status:</span>
+              <span>{status}</span>
             </div>
           </div>
         </div>
 
+        <Separator />
+
         {/* Message */}
         <div>
-          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-            Message
-          </h3>
-          <p className="text-sm text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700/50 p-3 rounded">
+          <h3 className="text-sm font-medium mb-2">Message</h3>
+          <p className="text-sm bg-muted p-3 rounded-md">
             {exception.message}
           </p>
         </div>
@@ -163,146 +157,131 @@ export default function ExceptionDetail({
         {/* Details */}
         {exception.details && Object.keys(exception.details).length > 0 && (
           <div>
-            <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Details
-            </h3>
-            <pre className="text-xs text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700/50 p-3 rounded overflow-auto">
+            <h3 className="text-sm font-medium mb-2">Details</h3>
+            <pre className="text-xs bg-muted p-3 rounded-md overflow-auto">
               {JSON.stringify(exception.details, null, 2)}
             </pre>
           </div>
         )}
 
+        <Separator />
+
         {/* Timestamps */}
         <div>
-          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-            Timestamps
-          </h3>
+          <h3 className="text-sm font-medium mb-3">Timestamps</h3>
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Created:</span>
-              <span className="text-gray-900 dark:text-white">
-                {formatDate(exception.created_at)}
-              </span>
+              <span className="text-muted-foreground">Created:</span>
+              <span>{formatDate(exception.created_at)}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-gray-600 dark:text-gray-400">Updated:</span>
-              <span className="text-gray-900 dark:text-white">
-                {formatDate(exception.updated_at)}
-              </span>
+              <span className="text-muted-foreground">Updated:</span>
+              <span>{formatDate(exception.updated_at)}</span>
             </div>
             {exception.resolved_at && (
               <div className="flex justify-between">
-                <span className="text-gray-600 dark:text-gray-400">Resolved:</span>
-                <span className="text-gray-900 dark:text-white">
-                  {formatDate(exception.resolved_at)}
-                </span>
+                <span className="text-muted-foreground">Resolved:</span>
+                <span>{formatDate(exception.resolved_at)}</span>
               </div>
             )}
           </div>
         </div>
 
+        <Separator />
+
         {/* Assignment */}
         <div>
-          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-            Assignment
-          </h3>
+          <h3 className="text-sm font-medium mb-3">Assignment</h3>
           <div className="flex gap-2">
-            <input
+            <Input
               type="text"
               value={assignee}
               onChange={(e) => setAssignee(e.target.value)}
               placeholder="Enter assignee email or username"
-              className="flex-1 rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="flex-1"
             />
-            <button
-              onClick={handleAssign}
-              disabled={loading}
-              className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
+            <Button onClick={handleAssign} disabled={loading}>
               Assign
-            </button>
+            </Button>
           </div>
           {exception.assigned_to && (
-            <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
+            <p className="mt-2 text-xs text-muted-foreground">
               Currently assigned to: {exception.assigned_to}
             </p>
           )}
         </div>
 
+        <Separator />
+
         {/* Status Update */}
         <div>
-          <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-            Update Status
-          </h3>
+          <h3 className="text-sm font-medium mb-3">Update Status</h3>
           <div className="flex gap-2 flex-wrap">
             {['open', 'assigned', 'in_review', 'resolved', 'dismissed'].map((s) => (
-              <button
+              <Button
                 key={s}
                 onClick={() => handleStatusUpdate(s)}
                 disabled={loading || status === s}
-                className={`px-3 py-1 text-xs font-medium rounded-md ${
-                  status === s
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
-                } disabled:opacity-50 disabled:cursor-not-allowed`}
+                variant={status === s ? 'default' : 'outline'}
+                size="sm"
               >
                 {s}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
 
+        <Separator />
+
         {/* Resolution */}
         {status !== 'resolved' && (
           <div>
-            <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-              Resolution
-            </h3>
+            <h3 className="text-sm font-medium mb-3">Resolution</h3>
             <div className="space-y-3">
-              <select
-                value={resolution}
-                onChange={(e) => setResolution(e.target.value)}
-                className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-              >
-                <option value="">Select resolution</option>
-                <option value="approved">Approve</option>
-                <option value="rejected">Reject</option>
-                <option value="needs_correction">Needs Correction</option>
-                <option value="dismissed">Dismiss</option>
-              </select>
-              <textarea
+              <Select value={resolution || undefined} onValueChange={setResolution}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select resolution" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="approved">Approve</SelectItem>
+                  <SelectItem value="rejected">Reject</SelectItem>
+                  <SelectItem value="needs_correction">Needs Correction</SelectItem>
+                  <SelectItem value="dismissed">Dismiss</SelectItem>
+                </SelectContent>
+              </Select>
+              <Textarea
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Resolution notes..."
                 rows={4}
-                className="w-full rounded-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
-              <button
+              <Button
                 onClick={handleResolve}
                 disabled={loading || !resolution}
-                className="w-full px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-md hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full"
+                variant="default"
               >
                 Resolve Exception
-              </button>
+              </Button>
             </div>
           </div>
         )}
 
+        <Separator />
+
         {/* Resolution Info */}
         {exception.resolution && (
           <div>
-            <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Resolution
-            </h3>
+            <h3 className="text-sm font-medium mb-2">Resolution</h3>
             <div className="space-y-2 text-sm">
               <div>
-                <span className="text-gray-600 dark:text-gray-400">Resolution:</span>
-                <span className="ml-2 text-gray-900 dark:text-white">{exception.resolution}</span>
+                <span className="text-muted-foreground">Resolution:</span>
+                <span className="ml-2">{exception.resolution}</span>
               </div>
               {exception.resolution_notes && (
                 <div>
-                  <span className="text-gray-600 dark:text-gray-400">Notes:</span>
-                  <p className="mt-1 text-gray-900 dark:text-white bg-gray-50 dark:bg-gray-700/50 p-3 rounded">
+                  <span className="text-muted-foreground">Notes:</span>
+                  <p className="mt-1 bg-muted p-3 rounded-md">
                     {exception.resolution_notes}
                   </p>
                 </div>
@@ -310,7 +289,7 @@ export default function ExceptionDetail({
             </div>
           </div>
         )}
-      </div>
+      </CardContent>
     </div>
   );
 }
