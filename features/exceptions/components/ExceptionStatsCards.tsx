@@ -1,34 +1,36 @@
-'use client';
+"use client";
 
-import type { ExceptionStats } from '@/types/exception.types';
-import { Card, CardContent } from '@/components/ui/card';
-import { cn } from '@/lib/utils';
+import type { ExceptionStats } from "@/types/exception.types";
+import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 
 interface ExceptionStatsCardsProps {
   stats: ExceptionStats;
 }
 
-export default function ExceptionStatsCards({ stats }: ExceptionStatsCardsProps) {
+export default function ExceptionStatsCards({
+  stats,
+}: ExceptionStatsCardsProps) {
   const statCards = [
     {
-      label: 'Total Exceptions',
+      label: "Total Exceptions",
       value: stats.total,
-      color: 'bg-blue-500',
+      color: "bg-blue-500",
     },
     {
-      label: 'Open',
+      label: "Open",
       value: stats.open_count,
-      color: 'bg-yellow-500',
+      color: "bg-yellow-500",
     },
     {
-      label: 'Resolved',
+      label: "Resolved",
       value: stats.resolved_count,
-      color: 'bg-green-500',
+      color: "bg-green-500",
     },
     {
-      label: 'In Review',
-      value: stats.by_status['in_review'] || 0,
-      color: 'bg-purple-500',
+      label: "In Review",
+      value: stats.by_status["in_review"] || 0,
+      color: "bg-purple-500",
     },
   ];
 
@@ -38,8 +40,15 @@ export default function ExceptionStatsCards({ stats }: ExceptionStatsCardsProps)
         <Card key={card.label}>
           <CardContent className="p-6">
             <div className="flex items-center">
-              <div className={cn(card.color, 'w-12 h-12 rounded-lg flex items-center justify-center')}>
-                <span className="text-white text-xl font-bold">{card.value}</span>
+              <div
+                className={cn(
+                  card.color,
+                  "w-12 h-12 rounded-lg flex items-center justify-center"
+                )}
+              >
+                <span className="text-white text-xl font-bold">
+                  {card.value}
+                </span>
               </div>
               <div className="ml-4">
                 <p className="text-sm font-medium text-muted-foreground">
@@ -53,4 +62,3 @@ export default function ExceptionStatsCards({ stats }: ExceptionStatsCardsProps)
     </div>
   );
 }
-

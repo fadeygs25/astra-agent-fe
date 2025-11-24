@@ -1,14 +1,18 @@
 // Custom hook for exception management
 
-import { useState, useEffect, useCallback } from 'react';
-import type { Exception, ExceptionFilters, ExceptionStats } from '@/types/exception.types';
-import { exceptionService } from '@/services/exception.service';
+import { useState, useEffect, useCallback } from "react";
+import type {
+  Exception,
+  ExceptionFilters,
+  ExceptionStats,
+} from "@/types/exception.types";
+import { exceptionService } from "@/services/exception.service";
 
 export function useExceptions(initialFilters: ExceptionFilters = {}) {
   const [exceptions, setExceptions] = useState<Exception[]>([]);
   const [stats, setStats] = useState<ExceptionStats | null>(null);
   const [filters, setFilters] = useState<ExceptionFilters>({
-    status: 'open',
+    status: "open",
     limit: 50,
     offset: 0,
     ...initialFilters,
@@ -27,8 +31,10 @@ export function useExceptions(initialFilters: ExceptionFilters = {}) {
       setExceptions(exceptionsData);
       setStats(statsData);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load exceptions');
-      console.error('Error loading exceptions:', err);
+      setError(
+        err instanceof Error ? err.message : "Failed to load exceptions"
+      );
+      console.error("Error loading exceptions:", err);
     } finally {
       setLoading(false);
     }
@@ -56,4 +62,3 @@ export function useExceptions(initialFilters: ExceptionFilters = {}) {
     refresh,
   };
 }
-

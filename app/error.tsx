@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
+import { useEffect } from "react";
 
 export default function Error({
   error,
@@ -10,7 +10,7 @@ export default function Error({
   reset: () => void;
 }) {
   useEffect(() => {
-    console.error('Application error:', error);
+    console.error("Application error:", error);
   }, [error]);
 
   return (
@@ -20,7 +20,7 @@ export default function Error({
           Something went wrong!
         </h1>
         <p className="text-gray-600 dark:text-gray-400 mb-6">
-          {error.message || 'An unexpected error occurred'}
+          {error.message || "An unexpected error occurred"}
         </p>
         <button
           onClick={reset}
@@ -32,5 +32,3 @@ export default function Error({
     </div>
   );
 }
-
-

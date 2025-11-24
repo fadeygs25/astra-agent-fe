@@ -1,17 +1,23 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import type { Exception } from '@/types';
-import { exceptionService } from '@/services';
-import { CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Separator } from '@/components/ui/separator';
-import { X } from 'lucide-react';
+import { useState } from "react";
+import type { Exception } from "@/types";
+import { exceptionService } from "@/services";
+import { CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Separator } from "@/components/ui/separator";
+import { X } from "lucide-react";
 
 interface ExceptionDetailProps {
   exception: Exception;
@@ -24,36 +30,38 @@ export default function ExceptionDetail({
   onUpdate,
   onClose,
 }: ExceptionDetailProps) {
-  const [assignee, setAssignee] = useState(exception.assigned_to || '');
-  const [resolution, setResolution] = useState(exception.resolution || '');
-  const [notes, setNotes] = useState(exception.resolution_notes || '');
+  const [assignee, setAssignee] = useState(exception.assigned_to || "");
+  const [resolution, setResolution] = useState(exception.resolution || "");
+  const [notes, setNotes] = useState(exception.resolution_notes || "");
   const [status, setStatus] = useState(exception.status);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const getSeverityVariant = (severity: string): 'default' | 'destructive' | 'secondary' | 'outline' => {
+  const getSeverityVariant = (
+    severity: string
+  ): "default" | "destructive" | "secondary" | "outline" => {
     switch (severity) {
-      case 'critical':
-        return 'destructive';
-      case 'high':
-        return 'destructive';
-      case 'medium':
-        return 'secondary';
-      case 'low':
-        return 'outline';
+      case "critical":
+        return "destructive";
+      case "high":
+        return "destructive";
+      case "medium":
+        return "secondary";
+      case "low":
+        return "outline";
       default:
-        return 'secondary';
+        return "secondary";
     }
   };
 
   const formatDate = (dateString: string | null) => {
-    if (!dateString) return 'N/A';
+    if (!dateString) return "N/A";
     return new Date(dateString).toLocaleString();
   };
 
   const handleAssign = async () => {
     if (!assignee.trim()) {
-      setError('Please enter an assignee');
+      setError("Please enter an assignee");
       return;
     }
     try {
@@ -62,7 +70,9 @@ export default function ExceptionDetail({
       await exceptionService.assignException(exception.exception_id, assignee);
       onUpdate();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to assign exception');
+      setError(
+        err instanceof Error ? err.message : "Failed to assign exception"
+      );
     } finally {
       setLoading(false);
     }
@@ -70,16 +80,22 @@ export default function ExceptionDetail({
 
   const handleResolve = async () => {
     if (!resolution) {
-      setError('Please select a resolution');
+      setError("Please select a resolution");
       return;
     }
     try {
       setLoading(true);
       setError(null);
-      await exceptionService.resolveException(exception.exception_id, resolution, notes);
+      await exceptionService.resolveException(
+        exception.exception_id,
+        resolution,
+        notes
+      );
       onUpdate();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to resolve exception');
+      setError(
+        err instanceof Error ? err.message : "Failed to resolve exception"
+      );
     } finally {
       setLoading(false);
     }
@@ -90,10 +106,10 @@ export default function ExceptionDetail({
       setLoading(true);
       setError(null);
       await exceptionService.updateStatus(exception.exception_id, newStatus);
-      setStatus(newStatus as Exception['status']);
+      setStatus(newStatus as Exception["status"]);
       onUpdate();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to update status');
+      setError(err instanceof Error ? err.message : "Failed to update status");
     } finally {
       setLoading(false);
     }
@@ -149,9 +165,7 @@ export default function ExceptionDetail({
         {/* Message */}
         <div>
           <h3 className="text-sm font-medium mb-2">Message</h3>
-          <p className="text-sm bg-muted p-3 rounded-md">
-            {exception.message}
-          </p>
+          <p className="text-sm bg-muted p-3 rounded-md">{exception.message}</p>
         </div>
 
         {/* Details */}
@@ -217,35 +231,42 @@ export default function ExceptionDetail({
         <div>
           <h3 className="text-sm font-medium mb-3">Update Status</h3>
           <div className="flex gap-2 flex-wrap">
-            {['open', 'assigned', 'in_review', 'resolved', 'dismissed'].map((s) => (
-              <Button
-                key={s}
-                onClick={() => handleStatusUpdate(s)}
-                disabled={loading || status === s}
-                variant={status === s ? 'default' : 'outline'}
-                size="sm"
-              >
-                {s}
-              </Button>
-            ))}
+            {["open", "assigned", "in_review", "resolved", "dismissed"].map(
+              (s) => (
+                <Button
+                  key={s}
+                  onClick={() => handleStatusUpdate(s)}
+                  disabled={loading || status === s}
+                  variant={status === s ? "default" : "outline"}
+                  size="sm"
+                >
+                  {s}
+                </Button>
+              )
+            )}
           </div>
         </div>
 
         <Separator />
 
         {/* Resolution */}
-        {status !== 'resolved' && (
+        {status !== "resolved" && (
           <div>
             <h3 className="text-sm font-medium mb-3">Resolution</h3>
             <div className="space-y-3">
-              <Select value={resolution || undefined} onValueChange={setResolution}>
+              <Select
+                value={resolution || undefined}
+                onValueChange={setResolution}
+              >
                 <SelectTrigger>
                   <SelectValue placeholder="Select resolution" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="approved">Approve</SelectItem>
                   <SelectItem value="rejected">Reject</SelectItem>
-                  <SelectItem value="needs_correction">Needs Correction</SelectItem>
+                  <SelectItem value="needs_correction">
+                    Needs Correction
+                  </SelectItem>
                   <SelectItem value="dismissed">Dismiss</SelectItem>
                 </SelectContent>
               </Select>
@@ -293,4 +314,3 @@ export default function ExceptionDetail({
     </div>
   );
 }
-

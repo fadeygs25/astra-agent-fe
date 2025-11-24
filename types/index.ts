@@ -4,6 +4,4 @@ export type {
   Exception,
   ExceptionStats,
   ExceptionFilters,
-} from './exception.types';
-
-
+} from "./exception.types";

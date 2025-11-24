@@ -1,10 +1,16 @@
-'use client';
+"use client";
 
-import type { ExceptionFilters } from '@/types/exception.types';
-import { Card, CardContent } from '@/components/ui/card';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Input } from '@/components/ui/input';
+import type { ExceptionFilters } from "@/types/exception.types";
+import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 
 interface ExceptionFiltersBarProps {
   filters: ExceptionFilters;
@@ -23,7 +29,9 @@ export default function ExceptionFiltersBar({
             <Label htmlFor="status">Status</Label>
             <Select
               value={filters.status || undefined}
-              onValueChange={(value) => onFilterChange({ status: value || undefined })}
+              onValueChange={(value) =>
+                onFilterChange({ status: value || undefined })
+              }
             >
               <SelectTrigger id="status" className="w-full">
                 <SelectValue placeholder="All" />
@@ -42,7 +50,9 @@ export default function ExceptionFiltersBar({
             <Label htmlFor="severity">Severity</Label>
             <Select
               value={filters.severity || undefined}
-              onValueChange={(value) => onFilterChange({ severity: value || undefined })}
+              onValueChange={(value) =>
+                onFilterChange({ severity: value || undefined })
+              }
             >
               <SelectTrigger id="severity" className="w-full">
                 <SelectValue placeholder="All" />
@@ -60,14 +70,18 @@ export default function ExceptionFiltersBar({
             <Label htmlFor="type">Type</Label>
             <Select
               value={filters.exception_type || undefined}
-              onValueChange={(value) => onFilterChange({ exception_type: value || undefined })}
+              onValueChange={(value) =>
+                onFilterChange({ exception_type: value || undefined })
+              }
             >
               <SelectTrigger id="type" className="w-full">
                 <SelectValue placeholder="All" />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="low_confidence">Low Confidence</SelectItem>
-                <SelectItem value="validation_failure">Validation Failure</SelectItem>
+                <SelectItem value="validation_failure">
+                  Validation Failure
+                </SelectItem>
                 <SelectItem value="rule_violation">Rule Violation</SelectItem>
                 <SelectItem value="error">Error</SelectItem>
                 <SelectItem value="manual_flag">Manual Flag</SelectItem>
@@ -80,8 +94,10 @@ export default function ExceptionFiltersBar({
             <Input
               id="case_id"
               type="text"
-              value={filters.case_id || ''}
-              onChange={(e) => onFilterChange({ case_id: e.target.value || undefined })}
+              value={filters.case_id || ""}
+              onChange={(e) =>
+                onFilterChange({ case_id: e.target.value || undefined })
+              }
               placeholder="Filter by case ID"
             />
           </div>
@@ -91,8 +107,10 @@ export default function ExceptionFiltersBar({
             <Input
               id="assigned_to"
               type="text"
-              value={filters.assigned_to || ''}
-              onChange={(e) => onFilterChange({ assigned_to: e.target.value || undefined })}
+              value={filters.assigned_to || ""}
+              onChange={(e) =>
+                onFilterChange({ assigned_to: e.target.value || undefined })
+              }
               placeholder="Filter by assignee"
             />
           </div>
@@ -101,4 +119,3 @@ export default function ExceptionFiltersBar({
     </Card>
   );
 }
-

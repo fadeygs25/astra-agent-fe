@@ -1,34 +1,33 @@
-'use client';
+"use client";
 
-import { useState, useEffect, useCallback } from 'react';
-import type { Exception, ExceptionFilters, ExceptionStats } from '@/types';
-import { exceptionService } from '@/services';
+import { useState, useEffect, useCallback } from "react";
+import type { Exception, ExceptionFilters, ExceptionStats } from "@/types";
+import { exceptionService } from "@/services";
 import {
   ExceptionList,
   ExceptionStatsCards,
   ExceptionFiltersBar,
-} from '@/features/exceptions/components';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Card, CardContent } from '@/components/ui/card';
-import { AppSidebar } from "@/components/app-sidebar"
-import { SiteHeader } from "@/components/site-header"
-import {
-  SidebarInset,
-  SidebarProvider,
-} from "@/components/ui/sidebar"
+} from "@/features/exceptions/components";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent } from "@/components/ui/card";
+import { AppSidebar } from "@/components/app-sidebar";
+import { SiteHeader } from "@/components/site-header";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 export default function Page() {
   const [exceptions, setExceptions] = useState<Exception[]>([]);
   const [stats, setStats] = useState<ExceptionStats | null>(null);
   const [filters, setFilters] = useState<ExceptionFilters>({
-    status: 'open',
+    status: "open",
     limit: 50,
     offset: 0,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedException, setSelectedException] = useState<Exception | null>(null);
+  const [selectedException, setSelectedException] = useState<Exception | null>(
+    null
+  );
 
   const loadData = useCallback(async () => {
     try {
@@ -41,8 +40,10 @@ export default function Page() {
       setExceptions(exceptionsData);
       setStats(statsData);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load exceptions');
-      console.error('Error loading exceptions:', err);
+      setError(
+        err instanceof Error ? err.message : "Failed to load exceptions"
+      );
+      console.error("Error loading exceptions:", err);
     } finally {
       setLoading(false);
     }
@@ -59,9 +60,11 @@ export default function Page() {
   const handleExceptionUpdate = () => {
     loadData();
     if (selectedException) {
-      exceptionService.getException(selectedException.exception_id).then((data) => {
-        setSelectedException(data);
-      });
+      exceptionService
+        .getException(selectedException.exception_id)
+        .then((data) => {
+          setSelectedException(data);
+        });
     }
   };
 
@@ -105,7 +108,10 @@ export default function Page() {
                   {stats && <ExceptionStatsCards stats={stats} />}
 
                   <div className="mt-4">
-                    <ExceptionFiltersBar filters={filters} onFilterChange={handleFilterChange} />
+                    <ExceptionFiltersBar
+                      filters={filters}
+                      onFilterChange={handleFilterChange}
+                    />
                   </div>
 
                   <div className="mt-4">
@@ -124,5 +130,5 @@ export default function Page() {
         </div>
       </SidebarInset>
     </SidebarProvider>
-  )
+  );
 }

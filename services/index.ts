@@ -1,5 +1,3 @@
 // Service exports
 
-export { exceptionService } from './exception.service';
-
-
+export { exceptionService } from "./exception.service";

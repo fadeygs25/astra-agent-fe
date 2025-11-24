@@ -4,10 +4,10 @@ export interface Exception {
   exception_id: string;
   case_id: string;
   exception_type: string;
-  severity: 'low' | 'medium' | 'high' | 'critical';
+  severity: "low" | "medium" | "high" | "critical";
   message: string;
   details: Record<string, unknown>;
-  status: 'open' | 'assigned' | 'in_review' | 'resolved' | 'dismissed';
+  status: "open" | "assigned" | "in_review" | "resolved" | "dismissed";
   assigned_to: string | null;
   created_at: string;
   updated_at: string;
@@ -34,4 +34,3 @@ export interface ExceptionFilters {
   limit?: number;
   offset?: number;
 }
-

@@ -5,7 +5,7 @@ export {
   CardTitle,
   CardDescription,
   CardContent,
-} from "./card"
+} from "./card";
 export {
   Table,
   TableHeader,
@@ -15,7 +15,7 @@ export {
   TableRow,
   TableCell,
   TableCaption,
-} from "./table"
+} from "./table";
 export {
   Select,
   SelectGroup,
@@ -27,7 +27,7 @@ export {
   SelectSeparator,
   SelectScrollUpButton,
   SelectScrollDownButton,
-} from "./select"
+} from "./select";
 export {
   Dialog,
   DialogPortal,
@@ -39,11 +39,5 @@ export {
   DialogFooter,
   DialogTitle,
   DialogDescription,
-} from "./dialog"
-export {
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-} from "./tabs"
-
+} from "./dialog";
+export { Tabs, TabsList, TabsTrigger, TabsContent } from "./tabs";

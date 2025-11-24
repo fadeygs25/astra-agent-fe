@@ -1,6 +1,6 @@
 // HTTP client utility
 
-import { API_BASE_URL } from './constants';
+import { API_BASE_URL } from "./constants";
 
 export class ApiError extends Error {
   constructor(
@@ -9,7 +9,7 @@ export class ApiError extends Error {
     message?: string
   ) {
     super(message || `API Error: ${status} ${statusText}`);
-    this.name = 'ApiError';
+    this.name = "ApiError";
   }
 }
 
@@ -32,11 +32,9 @@ export async function fetcher<T>(
   const response = await fetch(url, {
     ...options,
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
       ...options?.headers,
     },
   });
   return handleResponse<T>(response);
 }
-
-
