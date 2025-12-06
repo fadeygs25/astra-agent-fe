@@ -1,6 +1,7 @@
 // Exception API service
 
 import { fetcher } from "@/lib/fetcher";
+import { API_ENDPOINTS } from "@/lib/api-endpoints";
 import type {
   Exception,
   ExceptionStats,
@@ -23,21 +24,23 @@ export const exceptionService = {
     params.append("limit", String(filters.limit || 50));
     params.append("offset", String(filters.offset || 0));
 
-    return fetcher<Exception[]>(`/api/exceptions?${params.toString()}`);
+    return fetcher<Exception[]>(
+      `${API_ENDPOINTS.exceptions.list}?${params.toString()}`
+    );
   },
 
   /**
    * Fetch a single exception by ID
    */
   async getException(exceptionId: string): Promise<Exception> {
-    return fetcher<Exception>(`/api/exceptions/${exceptionId}`);
+    return fetcher<Exception>(API_ENDPOINTS.exceptions.detail(exceptionId));
   },
 
   /**
    * Fetch exception statistics
    */
   async getStats(): Promise<ExceptionStats> {
-    return fetcher<ExceptionStats>("/api/exceptions/stats");
+    return fetcher<ExceptionStats>(API_ENDPOINTS.exceptions.stats);
   },
 
   /**
@@ -47,9 +50,9 @@ export const exceptionService = {
     exceptionId: string,
     assignee: string
   ): Promise<Exception> {
-    return fetcher<Exception>(`/api/exceptions/${exceptionId}/assign`, {
+    return fetcher<Exception>(API_ENDPOINTS.exceptions.assign(exceptionId), {
       method: "POST",
-      body: JSON.stringify({ assignee }),
+      data: { assignee },
     });
   },
 
@@ -61,9 +64,9 @@ export const exceptionService = {
     resolution: string,
     notes?: string
   ): Promise<Exception> {
-    return fetcher<Exception>(`/api/exceptions/${exceptionId}/resolve`, {
+    return fetcher<Exception>(API_ENDPOINTS.exceptions.resolve(exceptionId), {
       method: "POST",
-      body: JSON.stringify({ resolution, notes }),
+      data: { resolution, notes },
     });
   },
 
@@ -71,9 +74,12 @@ export const exceptionService = {
    * Update exception status
    */
   async updateStatus(exceptionId: string, status: string): Promise<Exception> {
-    return fetcher<Exception>(`/api/exceptions/${exceptionId}/status`, {
-      method: "PUT",
-      body: JSON.stringify({ status }),
-    });
+    return fetcher<Exception>(
+      API_ENDPOINTS.exceptions.updateStatus(exceptionId),
+      {
+        method: "PUT",
+        data: { status },
+      }
+    );
   },
 };
